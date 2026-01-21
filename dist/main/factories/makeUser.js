@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.makeGetUsers = exports.makeCreateUser = void 0;
+const KnexUserRepository_1 = require("../../infrastructure/repositories/KnexUserRepository");
+const CreateUser_1 = require("../../application/use-cases/CreateUser");
+const GetUsers_1 = require("../../application/use-cases/GetUsers");
+const userRepository = new KnexUserRepository_1.KnexUserRepository();
+const makeCreateUser = () => new CreateUser_1.CreateUser(userRepository);
+exports.makeCreateUser = makeCreateUser;
+const makeGetUsers = () => new GetUsers_1.GetUsers(userRepository);
+exports.makeGetUsers = makeGetUsers;
